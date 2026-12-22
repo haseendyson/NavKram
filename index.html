@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NavKram: The curriculum that learns</title>
+<meta name="description" content="NavKram, the curriculum that learns. A working prototype of a teaching platform for engineering and design courses: a skills map, live tests, learning plans, pods, class results and course updates.">
+<meta property="og:title" content="NavKram">
+<meta property="og:description" content="The curriculum that learns.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200..800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#000;--soft:#5e5e5e;--fill:#f3f3f3;--line:#d6d6d6;--blue:#1e54b7;--tint:#eff3fe}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 'Inter Tight',Arial,sans-serif;overflow-x:clip}
+h1,h2{margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.4vw,52px);line-height:1.08}h2{font-size:28px;line-height:32px}
+h3{font-size:16px;line-height:24px;margin:0}p{margin:0}
+button,select{font:600 16px/1.35 'Inter Tight',Arial,sans-serif;color:inherit}
+button{cursor:pointer;border:0;border-radius:8px;min-height:48px;padding:10px 20px;background:#eee}
+button.go{background:#000;color:#fff}button:disabled{cursor:default}
+:focus-visible{outline:3px solid #276ef1;outline-offset:2px}
+.wrap{max-width:1360px;margin:auto;padding-inline:max(16px,2.4vw)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.card{border-radius:16px;padding:clamp(20px,2.4vw,32px)}
+.soft{color:var(--soft)}.note{font-size:13px;line-height:20px;font-style:italic}
+@media(max-width:980px){.grid>*{grid-column:1/-1!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="brand.css">
+</head>
+<body>
+<section id="landing" aria-label="NavKram landing page"><div class="lword"><p class="lmark" role="img" aria-label="NavKram"></p></div><div class="lword near" aria-hidden="true"><p class="lmark"></p></div><div class="lword mid" aria-hidden="true"><p class="lmark"></p></div><p class="ltag"><span>The </span><span>curriculum </span><br><span>that </span><span>learns</span></p><canvas class="ltint" aria-hidden="true"></canvas><div class="lgraph" aria-hidden="true"><canvas></canvas><canvas></canvas></div><button class="lgo" hidden>Enter</button><div class="lctl"><button class="lskip">Skip</button><button class="lagain" hidden>Replay</button><button class="lhold" hidden>Pause</button></div><p class="lcopy">© 2026 haseenxdesign lab</p></section>
+<style>
+header{background:#000;color:#fff}header .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;padding-block:14px}
+header b{font-size:20px;letter-spacing:-.02em}header nav{display:flex;overflow-x:auto;gap:4px;max-width:100%}
+header a{flex:none;color:#cbcbcb;text-decoration:none;padding:10px 16px;border-radius:999px;white-space:nowrap}header a[aria-current]{background:#fff;color:#000;font-weight:600}
+.strip{background:var(--fill)}.strip .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding-block:10px}.strip select{background:#fff}
+.vh{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+[hidden],body[data-role="0"] .staff{display:none!important}
+.who{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600}
+header nav a{display:grid;line-height:20px;align-content:center;min-height:44px}header nav small{font-size:13px;line-height:16px;font-weight:400;color:#a6a6a6}header a[aria-current] small{color:#5e5e5e}
+#upbox{grid-column:span 4}body[data-role="0"] #upbox{grid-column:1/-1}body[data-role="0"] #perf,body[data-role="0"] #rub{grid-column:span 6}
+#pages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;margin-top:16px}#pages a{display:flex;flex-direction:column;gap:8px;background:var(--fill);border-radius:16px;padding:20px;color:#000;text-decoration:none}#pages a:hover{background:#e8e8e8}#pages b{font-size:19px}#pages span{align-self:flex-start;border-radius:999px;padding:2px 12px;font-size:14px;font-weight:600;background:#dcdcdc}#pages .Main{background:#000;color:#fff}#pages .Main span{background:#276ef1;color:#fff}#pages .Supporting span{background:#9dbcff}
+@media(max-width:980px){#upbox{grid-column:1/-1}}h1:focus{outline:none}
+.top{padding-block:32px 24px;display:flex;flex-wrap:wrap;gap:20px 40px;align-items:flex-end}
+.top>div:first-child{flex:1 1 480px}.top p{margin-top:8px;font-size:18px;color:var(--soft);max-width:62ch}
+.demo{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}.demo{align-items:center!important}.demo label{font-size:14px;font-weight:600;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+select{min-height:48px;border:0;border-bottom:2px solid #000;border-radius:8px;background:var(--fill);padding:0 12px;max-width:100%}
+#stages{list-style:none;margin:0 0 24px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+#stages li{background:var(--fill);border-radius:12px;padding:12px 16px}
+#stages li.on{background:#000;color:#fff}#stages b{display:block;line-height:20px}#stages span{font-size:14px}
+#stages i{display:block;height:6px;border-radius:3px;background:#cfcfcf;margin-top:8px;overflow:hidden}#stages li.on i{background:#444}#stages i u{display:block;height:6px;background:#276ef1}
+@media(max-width:700px){#stages{display:flex}#stages li{flex:1 1 0;padding:10px 8px}#stages li.on{flex:2.6 1 0}#stages li:not(.on) em{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}#stages li:not(.on) span{display:none}}#stages em{font-style:normal}
+</style>
+<header><div class="wrap"><div class="logo"><div data-nk="#fff"></div><span>The curriculum that learns</span></div><nav aria-label="Main"><a href="#journeys">Home</a><a href="#pods">Pods</a><a href="#skills">Skills map</a><a href="#test">Test</a><a href="#path">Learning plan</a><a href="#class">Class results</a><a href="#refresh">Course updates</a></nav></div></header>
+<div class="strip"><div class="wrap"><span class="note">This is a prototype. Everything you enter stays in this browser.</span><label class="who" for="role">Role<select id="role"></select></label><div class="demo staff"><label for="who">Simulated student<select id="who"><option value="facts">Strong on facts, weaker on judgement</option><option value="grow">Improves with practice</option><option value="strong">Strong throughout</option><option value="new">Just starting</option></select></label><button id="sim" class="go">Run simulation</button></div></div></div>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px}.tabs button{border-radius:999px}.tabs [aria-pressed=true]{background:#000;color:#fff}
+.page{padding-block:32px 48px;display:grid;gap:24px}.page>div>p{margin-top:8px;font-size:18px;color:var(--soft);max-width:64ch}
+.now{font-weight:600;color:var(--blue)}
+#jour{background:#000;color:#fff;display:grid;gap:32px}#goal{font-size:clamp(24px,3vw,36px);line-height:1.15}
+#steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:24px;position:relative}
+#steps li{position:relative;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+#steps li:not(:last-child)::before{content:"";position:absolute;left:48px;right:-24px;top:23px;height:3px;background:#276ef1}
+#steps i{font:700 20px/48px 'Inter Tight',Arial;width:48px;height:48px;border-radius:50%;background:#276ef1;text-align:center;margin-bottom:8px}
+#steps h3{font-size:19px}#steps .think{color:#cbcbcb;flex:1}#steps .now{color:#a0bff8;font-size:15px}
+#steps a{color:#000;background:#fff;border-radius:8px;padding:12px 16px;font-weight:600;text-decoration:none;min-height:48px}
+@media(max-width:900px){#steps{grid-template-columns:1fr}#steps li{padding-left:68px}#steps i{position:absolute;left:0;top:0}#steps li:not(:last-child)::before{left:23px;right:auto;top:48px;bottom:-24px;width:3px;height:auto}}
+</style>
+<section class="wrap page" data-view="journeys"><div><span class="tag0">NavKram platform</span><h1 class="hero">Link employer demand to what students learn</h1><p>NavKram links what the world demands, what a course teaches and what students can do. Students learn in small groups called pods, and their results help tutors and curriculum leads to improve the course every semester. The end goal is for every student to become self-reliant.</p></div>
+<div class="tabs" id="roles" role="group" aria-label="Choose a role"></div><div id="jour" class="card"><div><h2 id="goal"></h2><p id="lead"></p></div><ol id="steps"></ol></div><a id="podhome" class="card" href="#pods" data-v="pods"><span>How students learn on NavKram</span><h2>Students learn in small groups called pods</h2><p>Each week a pod solves one problem that the students have not seen before. Every student has a role, AI is used as a tool, and each student then explains the solution alone.</p><b class="go2">See how pods work</b></a><div id="pagebox"><h2 id="wsh">Workspace</h2><p id="pagenote"></p><div id="pages"></div></div></section>
+
+<style>
+#mapbox{background:#000;color:#fff;display:grid;gap:16px}#mapbox .scroll{overflow-x:auto}#map{display:block;width:100%;min-width:980px;height:700px;cursor:pointer}
+#mapbox #mapsay{font-size:18px;line-height:26px;min-height:52px;max-width:80ch;margin:0;color:#fff}#mapbox #trial{margin:0;font-size:13px;color:#ffd98a}
+.ctl{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:end}
+#trybox{grid-column:span 4;background:var(--fill);display:grid;gap:16px;align-content:start}#trybox label{font-size:14px;font-weight:600;display:grid;gap:4px}#adj{width:100%;height:44px;accent-color:#000}
+.rank{display:grid;gap:16px;align-content:start}.rank .rows i{background:#d3d3d3}.rank .rows u{background:#000}
+</style>
+<section class="wrap page" data-view="skills" hidden><div><span class="tag0">Employer demand</span><h1 class="big"><span>Skills map</span></h1><p>This map links employer needs, course skills and topics to teach in eight domains, and adds student priorities for Core engineering and Design, the two domains with a test. It is based on more than 8 million research papers from 2023 to 2026, industry reports and an employer survey.</p></div>
+<div class="ctl"><div class="tabs" id="doms" role="group" aria-label="Domain"></div><div class="tabs" id="modes" role="group" aria-label="Demand measure"><button data-m="now">Employer demand today</button><button data-m="grow">Employer demand to 2030</button><button data-m="research">Research growth</button></div></div>
+<div id="mapbox" class="card"><p id="mapsay" aria-live="polite"></p><p id="trial" class="note" hidden>The map is using trial values, not the survey figures.</p><div class="scroll"><canvas id="map" role="img" aria-label="Network linking employer needs to skills, topics to teach and the next topics to upskill. The panels below list the same rankings."></canvas></div>
+<div class="key" id="mapkey"></div></div>
+<details id="evid" class="card"><summary><h2>Research and industry evidence</h2><small>Papers, growth and AI use for each topic, with industry findings</small></summary><div class="evin"><p class="soft">Select a topic to see it on the map. The bars show the topic’s share of research papers in each year.</p><div id="evn"></div>
+<div class="evg"><div class="evs"><table id="evt"></table></div><div class="evl"><h3>What industry reports say</h3><ul id="evr"></ul><h3>Reviews to read</h3><ul id="evp"></ul></div></div>
+<details><summary>How the evidence was measured</summary><div class="evm"><p>Each topic is defined by two to five keywords in OpenAlex, such as “digital twin” and “predictive maintenance”. Only journal and conference papers are counted.</p><p>The change in share compares the average of 2025 and 2026 with 2023. Shares are used because the total number of papers changes every year. The records for 2026 are still being completed.</p><p>A topic is linked to a skill when its papers use the keywords of that skill more often than papers in the domain as a whole. Thicker lines show stronger links. If no skill is above the average, the closest one is linked. In Core engineering and Design, the topics in the test keep the skills set by their questions. Creativity, idea generation, and innovation and adoption are topics in the Design test and have no research count of their own.</p><p>AI use counts only papers that carry an AI keyword, so the true figure is likely to be higher.</p><p>Research growth shows what researchers study. It does not show what employers hire for, so the two are kept as separate views. The links between employer needs and course skills are a draft for faculty to review.</p></div></details></div></details>
+<div class="grid"><section id="trybox" class="card staff"><h2>Demand simulator</h2><p class="soft">Use the slider to raise or lower the demand for one skill. The map is then recalculated.</p><label for="needsel">Employer need<select id="needsel"></select></label><label for="adj"><span>Demand: <span id="adjv"></span></span><input type="range" id="adj" min="0" max="100"></label><button id="unadj" hidden>Return to survey figures</button></section>
+<section class="card rank staff" style="grid-column:span 4;border:1px solid var(--line)"><div><h2>Teaching priorities</h2><p class="soft" id="teachp" style="margin-top:8px">Topics are ranked by employer demand multiplied by the gap in the student’s score.</p></div><div class="rows" id="teach"></div></section>
+<section class="card rank" id="upbox" style="border:1px solid var(--line)"><div><h2>Skill priorities</h2><p class="soft" id="upsp" style="margin-top:8px">The bars show the student’s score in each skill. The highest priority is listed first.</p></div><div class="rows" id="ups"></div></section></div>
+<p class="note" id="src"></p></section>
+
+<style>
+#plan{list-style:none;margin:0;padding:0;display:grid;gap:16px}#plan li{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1fr);gap:24px;background:var(--fill);border-radius:16px;padding:clamp(20px,2.4vw,32px)}
+#plan i{font:700 22px/56px 'Inter Tight',Arial;width:56px;height:56px;border-radius:50%;background:#000;color:#fff;text-align:center}#plan h2+p,.do p{margin-top:8px}.do{border-left:1px solid #b5b5b5;padding-left:24px}
+#pod{background:var(--blue);color:#fff;display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between}#pod p{margin-top:8px;font-size:18px}#pod a{background:#fff;color:#000;border-radius:8px;padding:12px 20px;font-weight:600;text-decoration:none}
+@media(max-width:800px){#plan li{grid-template-columns:1fr}.do{border:0;padding:0}}
+</style>
+<section class="wrap page" data-view="path" hidden><div><span class="tag0">For the student</span><h1 class="big"><span>Learning plan</span></h1><p id="pathlead"></p></div><ol id="plan"></ol><div id="pod" class="card"><div><h2>First role in the pod</h2><p id="podrole"></p></div><a href="#pods">See how pods work</a></div></section>
+
+<style>
+#heat{width:100%;border-collapse:separate;border-spacing:4px;font-size:15px}#heat th{text-align:left;font-weight:600;padding:8px 8px 8px 0}#heat td{padding:0}#heat td span{display:block;border-radius:8px;padding:12px;font-weight:600;color:#000}#heat .me th{color:var(--blue)}
+#props{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}#props li{border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:8px}#props h3{font-size:19px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}textarea{width:100%;font:16px/1.5 'Inter Tight',Arial;border:0;border-bottom:2px solid #000;border-radius:8px;background:var(--fill);padding:12px;margin-top:4px}
+@media(max-width:700px){#heat{min-width:640px}}
+</style>
+<section class="wrap page" data-view="pods" hidden><div><span class="tag0">How students learn</span><h1 class="big"><span>Pods</span></h1><p>A pod is a small group of students who solve one new problem together each week. Each student has a role, and the roles change every week. The tutor chooses the size, starting from three students.</p></div>
+<div id="foldbar"><button id="foldall">Open all sections</button></div>
+<details class="fold" id="fpod" open><summary><span>A pod at work</span><small>Select a week to change the roles, or a student to read one</small></summary><div id="podbox" class="card"><div class="ptop"><div class="tabs" id="weeks" role="group" aria-label="Week"></div></div><div id="podset"><b id="szl">Students in each pod</b><div class="tabs" id="sizes" role="group" aria-labelledby="szl"></div><span id="sizenote"></span></div><div class="ptwo"><div class="ring" id="ring"><div id="seats" role="group" aria-label="Students in the pod"></div><div id="podq"></div></div><div class="pinfo"><div id="podsay" aria-live="polite"></div><div id="podwhy"></div></div></div></div></details>
+<details class="fold" id="fplan"><summary><span>Planning pods</span><small>How a pod of the chosen size works, and how a class divides into pods</small></summary><section id="podplan" class="card"><div class="pcol"><h2 id="fith"></h2><dl id="podfit"></dl></div><div class="pcol" id="clscol"><h2>Pods for your class</h2><div id="clsrow"><label for="cls">Students in the class</label><input id="cls" type="number" inputmode="numeric" min="3" max="500" step="1"><div id="clsout" aria-live="polite"></div></div></div></section></details>
+<details class="fold" id="fweek"><summary><span>One week in a pod</span><small>Four steps, from answering alone to explaining alone</small></summary><section id="podweek" aria-label="One week in a pod"><ol><li><i aria-hidden="true">1</i><h3>Answer alone</h3><p>Each student first answers the test questions without AI. This shows what each one knows before the group meets.</p></li><li><i aria-hidden="true">2</i><h3>Meet a new problem</h3><p>The pod receives a problem that the students have not seen before. It comes from a topic that needs more work.</p></li><li><i aria-hidden="true">3</i><h3>Solve it together</h3><p>Students take their roles and learn what they need. They can use AI, but they must question and check every answer.</p></li><li><i aria-hidden="true">4</i><h3>Explain it alone</h3><p>Each student explains the solution without AI and without the group. This shows what each one has learned.</p></li></ol></section></details>
+<details class="fold" id="fwhat"><summary><span>What makes a pod different</span><small>How pods compare with ordinary group work</small></summary><section id="podwhat" class="card" aria-label="What makes a pod different"><div><p class="soft">In ordinary group work, one student can do most of the task and AI can hide what the others have not learned. A pod is designed to prevent both.</p></div><table><thead><tr><th scope="col"></th><th scope="col">Ordinary group work</th><th scope="col">Pod</th></tr></thead><tbody><tr><th scope="row">Roles</th><td>Usually decided by the group</td><td>Set roles for each pod size, which change every week</td></tr><tr><th scope="row">Problem</th><td>The same task for every group</td><td>Chosen for the pod from a topic that needs more work</td></tr><tr><th scope="row">Use of AI</th><td>Often not stated</td><td>Allowed, recorded and checked by the pod</td></tr><tr><th scope="row">Assessment</th><td>One grade for the group</td><td>Each student answers and explains alone</td></tr><tr><th scope="row">Effect on the course</th><td>Results stay in the class</td><td>Results lead to proposals for course updates</td></tr></tbody></table><p class="note">Pods are the method and teamwork is the skill that they build. This is why teamwork appears in the skills map and pods do not.</p></section></details>
+<details id="podev"><summary><span>Research behind pods</span><small>12 sources on group learning, pod size, set roles and the use of AI</small></summary><details class="sub" id="fsize"><summary><h3>What research says about size</h3></summary><div class="szr"><div><p>Groups of three, four and five gained about the same in college engineering and technology classes. Pairs gained less, so a pod never has fewer than three students.</p><ul id="fx" aria-label="Effect on achievement by group size"></ul><p class="note">Effect size on achievement, compared with teaching without small groups. The results are few, so small differences should not guide the choice. Source: <a href="https://doi.org/10.21061/jte.v29i2.a.2" target="_blank" rel="noopener">Kalaian, Kasim and Nims, 2018</a>.</p></div><ul class="pts"><li>On hard reasoning problems, groups of three, four and five needed fewer attempts than pairs, and did not differ from each other. <a href="https://doi.org/10.1037/0022-3514.90.4.644" target="_blank" rel="noopener">Laughlin and others, 2006</a></li><li>In one university physics course, about 60 to 80% of pairs made concept errors, compared with about 10 to 30% of groups of three or four. <a href="https://groups.spa.umn.edu/physed/Research/TAOrientation/2004/IH04_II_CPS.pdf" target="_blank" rel="noopener">University of Minnesota teaching guide, 2004</a></li><li>Students were more likely to leave the work to others in larger groups. Repeated peer reviews reduced this. <a href="https://doi.org/10.1177/0273475308322283" target="_blank" rel="noopener">Aggarwal and O’Brien, 2008</a></li></ul></div></details><details class="sub" id="fgroup"><summary><h3>Why students learn in groups</h3></summary><ul><li><b class="fig">+0.47</b><h4>Active learning beats lectures</h4><p>Across 225 studies of science and engineering courses, students scored higher in exams with active learning. Students in lecture courses were 1.5 times more likely to fail.</p><a href="https://doi.org/10.1073/pnas.1319030111" target="_blank" rel="noopener">Freeman and others, 2014</a></li><li><b class="fig">+0.45</b><h4>Small groups work in engineering</h4><p>A review of 18 studies of college engineering and technology classes found higher achievement when students learned in small groups.</p><a href="https://doi.org/10.21061/jte.v29i2.a.2" target="_blank" rel="noopener">Kalaian, Kasim and Nims, 2018</a></li><li><b class="fig">+0.46</b><h4>More students stay on their courses</h4><p>A review of 39 studies in science and engineering found that students who learned in small groups were more likely to continue. The effect on achievement was 0.51.</p><a href="https://doi.org/10.3102/00346543069001021" target="_blank" rel="noopener">Springer, Stanne and Donovan, 1999</a></li></ul></details><details class="sub" id="froles"><summary><h3>Why a pod has a new problem and set roles</h3></summary><ul><li><b class="fig">+0.36</b><h4>The problem comes first</h4><p>Across 53 studies, students learned a new concept better when they tried a problem before the teaching, and not after it.</p><a href="https://doi.org/10.3102/00346543211019105" target="_blank" rel="noopener">Sinha and Kapur, 2021</a></li><li><b class="fig">+0.72</b><h4>Structure builds teamwork</h4><p>Across 53 studies of learning together with computers, groups with a set structure gained more teamwork skill than groups without one. The effect on subject learning was 0.24.</p><a href="https://doi.org/10.1007/s11412-020-09316-4" target="_blank" rel="noopener">Radkowitsch, Vogel and Fischer, 2020</a></li><li><b class="fig">+0.55</b><h4>Teams learn the content too</h4><p>A review of 17 studies of team-based learning found higher content knowledge, with larger gains in smaller teams.</p><a href="https://doi.org/10.1177/1469787417731201" target="_blank" rel="noopener">Swanson and others, 2017</a></li></ul></details><details class="sub" id="fai"><summary><h3>Why AI is questioned, and why each student explains alone</h3></summary><ul><li><b class="fig">−17%</b><h4>Open access to AI can reduce learning</h4><p>School students with open access to AI scored 48% higher in practice, but 17% lower in the exam without it. A version with safeguards largely avoided this loss.</p><a href="https://doi.org/10.1073/pnas.2422633122" target="_blank" rel="noopener">Bastani and others, 2025</a></li><li><b class="fig">226 students</b><h4>Groups can learn to question AI</h4><p>University groups that were taught to question AI copied less from it and produced more original solutions. Their own ratings of their critical thinking did not improve.</p><a href="https://doi.org/10.1016/j.compedu.2026.105576" target="_blank" rel="noopener">Hou and others, 2026</a></li><li><b class="fig">Outcome 8</b><h4>Teamwork is required</h4><p>Accredited engineering programmes in India must show that graduates can work as a member or leader of a team.</p><a href="https://bitmesra.ac.in/UploadedDocuments/adminph/files/BTech_POs.pdf" target="_blank" rel="noopener">Programme Outcome 8, as listed by BIT Mesra</a></li></ul></details><p class="note">Figures with a plus sign are effect sizes, which compare the average student in each group. An effect size of 0.5 means that the average student in one group scores higher than about 69% of the other group. These studies support the parts of the design. The complete pod has not been tested yet. The planned pilot will compare course sections with and without pods.</p></details></section>
+
+<section class="wrap page" data-view="class" hidden><div><span class="tag0">For the tutor</span><h1 class="big"><span>Class results</span></h1><p>This table shows the Core engineering results of a sample class of five pods, skill by skill. A pod is a small group of students who solve problems together. Tutors and curriculum leads also see the student who is using this browser.</p></div><div class="card hbox" style="overflow-x:auto"><table id="heat"></table></div><div><h2>Course proposals</h2><p>The system suggests these course changes and ranks them by employer demand and class results. Nothing changes until the tutor accepts a proposal.</p></div><ul id="props"></ul></section>
+
+<style>
+#board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}#board section{background:var(--fill);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px}#board h2+p{margin-top:-8px}
+#board div{background:#fff;border-radius:12px;padding:16px;display:flex;flex-wrap:wrap;gap:8px}#board div b,#board div p{width:100%}#board a{color:#000;font-weight:600;padding-block:10px}
+@media(max-width:1000px){#board{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){#board{grid-template-columns:1fr}}
+</style>
+<section class="wrap page" data-view="refresh" hidden><div><span class="tag0">For the curriculum lead</span><h1 class="big"><span>Course updates</span></h1><p>This board shows every suggested change to the course. A tutor first accepts the change, and it is then tried in one section. After the trial, it is adopted, revised or stopped.</p></div><div id="board"></div></section>
+
+<div data-view="test" hidden>
+<div class="wrap">
+<div class="top"><div><span class="tag0" id="sname">Core engineering</span><h1 class="big"><span>Test</span></h1><p id="sabout"></p></div></div>
+<div class="tabs" id="subj" role="group" aria-label="Choose a test"></div>
+<ol id="stages" aria-label="Stages"></ol>
+</div>
+
+<style>
+#quiz{border:1px solid var(--line);grid-column:span 7;display:flex;flex-direction:column;gap:20px;min-height:640px}
+#quiz .kick{font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px}
+.step{display:grid;gap:12px}.step h3 em{font-style:normal;color:var(--blue);display:block;font-size:14px}
+.step h3{font-size:18px;line-height:26px}
+.opts{display:grid;gap:8px}.opts button{text-align:left;background:var(--fill);font-weight:500;width:100%;padding:12px 16px}
+.opts button:not(:disabled):hover{background:#e4e4e4}
+.opts .best{background:var(--tint);box-shadow:inset 0 0 0 2px #276ef1}.opts .mine:not(.best){background:#fff;box-shadow:inset 0 0 0 2px #000}
+.opts .dim{color:#5e5e5e}.opts small{display:block;font-size:13px;font-weight:700}
+.fb{background:#000;color:#fff;border-radius:12px;padding:16px 20px}.fb b{display:block}
+#graph{grid-column:span 5;background:#000;color:#fff;display:flex;flex-direction:column;gap:12px;align-self:start;position:sticky;top:16px}
+#cv{display:block;width:100%;flex:none;height:440px;touch-action:pan-y;cursor:grab}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px}.key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px}
+#info{min-height:48px;font-size:15px;line-height:24px}
+@media(max-width:980px){#quiz{min-height:0}#graph{position:static}#cv{height:380px}}
+</style>
+<main class="wrap">
+<div class="grid">
+<section id="quiz" class="card" aria-label="Question"></section>
+<section id="graph" class="card" aria-label="Live knowledge graph">
+<div><h2>Knowledge graph</h2><p style="margin-top:8px;color:#cbcbcb">The graph shows the scores by topic, skill and job task.</p></div>
+<canvas id="cv" role="img" aria-label="Rotating 3D graph of topics, skills, job tasks and AI capabilities. The figures are listed in the panels below."></canvas>
+<p id="info" aria-live="polite"></p>
+<div class="key"><span style="--c:#7a7a7a">Not tested</span><span style="--c:#ff8a92">Under 50%</span><span style="--c:#ffd98a">50 to 74%</span><span style="--c:#9dbcff">75% or more</span><span style="--c:#fff">AI capability</span></div>
+</section>
+</div>
+</main>
+
+<style>
+.live{padding-block:24px 0}.live .card{display:flex;flex-direction:column;gap:20px}
+#perf{grid-column:span 4;background:var(--blue);color:#fff}#perf .big{display:flex;gap:24px}#perf .big div{flex:1}#perf .big b{display:block;font-size:44px;line-height:1.1;letter-spacing:-.03em}
+.rows{display:grid;gap:12px}.rows div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;font-size:15px}.rows i{grid-column:1/-1;height:8px;border-radius:4px;background:rgba(255,255,255,.25);overflow:hidden}.rows u{display:block;height:8px;background:#fff}
+#rub{grid-column:span 4;background:var(--fill)}#rub .rows i{background:#d3d3d3}#rub .rows u{background:#000}#rub .rows p{grid-column:1/-1;font-size:14px;color:var(--soft)}
+#sys{grid-column:span 4;border:1px solid var(--line)}#sys ul{list-style:none;margin:0;padding:0;display:grid;gap:16px}#sys li{border-top:1px solid var(--line);padding-top:12px}#sys li b{display:block}
+</style>
+<section class="wrap live"><div class="grid">
+<section id="perf" class="card"><h2>Performance</h2><div class="big"><div><b id="fp">–</b>Facts</div><div><b id="cpct">–</b>Judgement</div></div><h3>By skill</h3><div class="rows" id="skills"></div></section>
+<section id="rub" class="card"><img class="talk" src="img/rubric.webp" alt="" loading="lazy" width="1100" height="560"><div><h2>Rubric</h2><p class="soft" style="margin-top:8px">Each fact earns 1 point. Each critical answer earns 0 to 3.</p></div><div class="rows" id="levels"></div></section>
+<section id="sys" class="card staff"><div><h2>Recommendations</h2><p class="soft" style="margin-top:8px">These are suggestions for the tutor to consider.</p></div><ul id="acts" aria-live="polite"></ul></section>
+</div></section>
+<section class="wrap" id="rubwrap" hidden><div id="rubgrid" class="card"><div class="rubh"><h2>Rubric for creativity and innovation</h2><p class="soft">Each critical question is scored on one of five skills. The marked level is your average for that skill so far.</p></div><div class="rubs"><table id="rubt"></table></div><p class="note">The rubric follows the standard definition of creativity, which asks for originality and usefulness (<a href="https://doi.org/10.1080/10400419.2012.650092" target="_blank" rel="noopener">Runco and Jaeger, 2012</a>), and research on the range of ideas (<a href="https://doi.org/10.1016/s0142-694x(02)00034-0" target="_blank" rel="noopener">Shah and others, 2003</a>), fixation (<a href="https://doi.org/10.1016/0142-694x(91)90003-f" target="_blank" rel="noopener">Jansson and Smith, 1991</a>), framing (<a href="https://doi.org/10.1016/j.destud.2011.07.006" target="_blank" rel="noopener">Dorst, 2011</a>) and comparing prototypes (<a href="https://doi.org/10.1145/1879831.1879836" target="_blank" rel="noopener">Dow and others, 2010</a>). The levels are a draft for faculty to review.</p></div></section>
+
+<style>
+details{border-top:1px solid var(--line);padding-block:20px}summary{cursor:pointer;font-weight:600;min-height:32px}
+.bank{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;padding-top:16px}.bank ol{margin:8px 0 0;padding-left:28px;font-size:15px}.bank li{margin-bottom:8px}
+footer{border-top:1px solid var(--line);margin-top:0}footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center}
+</style>
+<div class="wrap" style="padding-top:40px">
+<details class="staff"><summary>See all 25 questions by stage</summary><div class="bank" id="bank"></div></details>
+<details><summary>How the scoring works</summary><p style="max-width:75ch;padding-top:8px">A question is worth 4 points: 1 for the fact and 3 for judgement. A stage is worth 20 and the test 100. The pass mark is 12 in each stage. The percentages show points earned out of points attempted, for each topic, skill and job task. The suggestions follow fixed rules. No AI model marks your answers.</p></details>
+</div>
+</div>
+<footer><div class="wrap"><div class="ftop"><div class="fmark" data-nk="#fff"></div><p class="fline">The curriculum that learns.</p></div>
+<div class="fcols"><section><h3>Pilot edition</h3><p>NavKram is in its pilot stage. Features and content may change as faculty review the platform.</p></section><section><h3>Academic review</h3><p>The questions and scoring are awaiting review by subject faculty. They are not yet approved for assessing students.</p></section><section><h3>Privacy</h3><p>Your answers and decisions are stored only in this browser.</p><button id="wipe">Reset this session</button></section></div>
+<div class="fend"><span>© 2026 haseenxdesign lab</span><span>All rights reserved</span></div></div></footer>
+
+<link rel="stylesheet" href="brand.css"><link rel="stylesheet" href="interact.css">
+<script src="field.js"></script>
+<script src="scene.js"></script>
+<script src="brand.js"></script>
+<script src="knowledge.js"></script><script src="landing.js"></script>
+<script src="questions.js"></script>
+<script src="demand.js"></script>
+<script src="evidence.js"></script>
+<script src="design.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),SUBJ='core-eng-subject-1';
+let cur0=0,KEY,B,Q,TP,SK,JB,AI,ST,LV;
+const use=i=>{cur0=i;const t=TESTS[i];KEY=t.key;B=t.bank;Q=B.questions;TP=B.topics;SK=B.skills;JB=B.jobs;AI=B.ai;ST=B.stages;LV=B.levels||LV0};
+const LV0=[['Not yet','Relies on assertion, or misses the cause'],['Partial','Names something relevant, but not the main cause'],['Sound','Links the right cause to a workable response'],['Strong','Also checks evidence, limits or side effects']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),still=matchMedia('(prefers-reduced-motion: reduce)');
+const blank=()=>({n:0,a:{},end:false,seed:Math.floor(Math.random()*1e6)});
+use(0);const ALL=TESTS.map(blank);let S=ALL[0],sim=0,pulse=null,pick=null;
+const ok=x=>x&&typeof x==='object'&&Number.isInteger(x.n)&&x.n>=0&&x.n<25&&x.a&&typeof x.a==='object';
+const save=()=>{if(sim)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const mix=(k,n)=>{const r=[...Array(n).keys()];let s=(S.seed+k*7919)%2147483647||1;for(let i=n-1;i>0;i--){s=s*48271%2147483647;const j=s%(i+1);[r[i],r[j]]=[r[j],r[i]]}return r};
+const sum=(f,b=Q,s=S)=>{let g=0,m=0;b.forEach((q,i)=>{const a=s.a[i];if(!a||!f(q,i))return;if(a.f!=null){m++;g+=a.f===0?1:0}if(a.c!=null){m+=3;g+=3-a.c}});return{g,m,p:m?g/m:null}};
+const pct=p=>p==null?'Not tested':Math.round(p*100)+'%';
+const stage=k=>sum((q,i)=>Math.floor(i/5)===k),done=i=>S.a[i]&&S.a[i].c!=null;
+const jobP=j=>sum(q=>SK[q.k].jobs.includes(j));
+
+function quiz(focus){
+ const el=$('quiz');
+ if(S.end){
+  const k=Math.floor(S.n/5),r=stage(k),last=k===4,all=sum(()=>true),pass=r.g>=12;
+  el.innerHTML=`<p class="kick"><span>Stage ${k+1} complete</span></p><h2 tabindex="-1">${last?'Test complete':pass?'Stage passed':'Stage not passed'}</h2>
+  <p style="font-size:64px;line-height:1;font-weight:700;letter-spacing:-.04em">${last?all.g:r.g}<span style="font-size:24px;letter-spacing:0"> out of ${last?100:20}</span></p>
+  <p style="font-size:18px;max-width:56ch">${last?`Your last stage scored ${r.g} out of 20. The panels below show your scores and the recommendations.`:pass?'You met the pass mark of 12. The next stage has harder questions.':'The pass mark is 12. Try the stage again with the answers in a new order, or go on and come back later.'}</p>
+  <div style="display:flex;flex-wrap:wrap;gap:8px">${last?'':`<button class="go" id="nx">Start stage ${k+2}</button>`}<button id="re">Repeat this stage</button></div>`;
+  if(!last)$('nx').onclick=()=>{S.n++;S.end=false;step(true)};
+  $('re').onclick=()=>{for(let i=k*5;i<k*5+5;i++)delete S.a[i];S.n=k*5;S.end=false;S.seed++;step(true)};
+ }else{
+  const i=S.n,q=Q[i],a=S.a[i]||{},fo=mix(i,4),co=mix(i+50,4);
+  const list=(o,txt,mine,kind)=>`<div class="opts">${o.map(j=>{const d=mine!=null,c=!d?'':j===0?'best':j===mine?'mine':'dim',t=!d?'':kind==='c'?(j===mine?'Your answer: ':'')+LV[3-j][0]+' · '+(3-j)+' of 3':j===0?(mine===0?'Your answer: correct':'Correct answer'):j===mine?'Your answer':'';return`<button data-${kind}="${j}" class="${c}" ${d?'disabled':''}>${t?`<small>${t}</small>`:''}${esc(txt[j])}</button>`}).join('')}</div>`;
+  el.innerHTML=`<p class="kick"><span>Stage ${Math.floor(i/5)+1} · Question ${i%5+1} of 5</span><span>${esc(TP[q.t])}</span></p>
+  <div class="step"><h2 class="fq" tabindex="-1"><em>Fact</em>${esc(q.f)}</h2>${list(fo,q.fo,a.f,'f')}</div>
+  ${a.f!=null?`<div class="step" id="crit"><h3 class="sit" tabindex="-1"><em>Situation</em>${esc(q.h)}</h3><p class="cq"><b>Critical question</b>${esc(q.c)}</p>${list(co,q.co,a.c,'c')}</div>`:''}${a.c==null?'<p class="hint">You can also press A, B, C or D on the keyboard.</p>':''}
+  ${a.c!=null?`<div class="fb" role="status"><b>${LV[3-a.c][0]}: ${3-a.c} of 3 for judgement, ${a.f===0?1:0} of 1 for the fact</b>${esc(q.w)}</div><button class="go" id="nx" style="align-self:flex-start">${i%5===4?'See your stage result':'Next question'}</button>`:''}`;
+  el.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>ans('f',+b.dataset.f));
+  el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>ans('c',+b.dataset.c));
+  if($('nx'))$('nx').onclick=next;
+ }
+ if(focus){const t=focus==='crit'?el.querySelector('#crit h3'):focus==='nx'?$('nx'):el.querySelector('h2');if(t){t.focus({preventScroll:true});const b=(focus==='nx'?t:focus==='crit'?$('crit'):el).getBoundingClientRect();const T=(parseFloat(document.documentElement.style.getPropertyValue('--head'))||80)+16;if(b.top<T-8||b.bottom>innerHeight)scrollTo({top:Math.max(0,scrollY+(focus===true?b.top-T:Math.min(b.top-T,b.bottom-innerHeight+24))),behavior:still.matches?'auto':'smooth'})}}
+}
+function ans(k,v){if(sim)return;put(k,v);step(k==='f'?'crit':'nx')}
+function put(k,v){const i=S.n;S.a[i]=Object.assign({},S.a[i],{[k]:v});pulse={q:i,t:performance.now()};pick=null}
+function next(){if(sim)return;go();step(true)}
+function go(){if(S.n%5===4)S.end=true;else S.n++}
+function step(focus){quiz(focus);panels();save();kick()}
+
+function panels(){
+ $('stages').innerHTML=ST.map((s,k)=>{const r=stage(k),n=[0,1,2,3,4].filter(j=>done(k*5+j)).length,on=Math.floor(S.n/5)===k;return`<li class="${on?'on':''}" ${on?'aria-current="step"':''}><b>${k+1}<em>. ${s}</em></b><span>${n===5?r.g+' of 20':n+' of 5'}</span><i><u style="width:${n*20}%"></u></i></li>`}).join('');
+ let fg=0,fm=0,cg=0,cm=0;const lv=[0,0,0,0];
+ Object.values(S.a).forEach(a=>{if(a.f!=null){fm++;fg+=a.f===0}if(a.c!=null){cm+=3;cg+=3-a.c;lv[3-a.c]++}});
+ $('fp').textContent=fm?Math.round(fg/fm*100)+'%':'–';$('cpct').textContent=cm?Math.round(cg/cm*100)+'%':'–';
+ $('skills').innerHTML=SK.map((s,k)=>{const r=sum(q=>q.k===k);return`<div><span>${s.n}</span><b>${pct(r.p)}</b><i><u style="width:${(r.p||0)*100}%"></u></i></div>`}).join('');
+ const T=lv.reduce((a,b)=>a+b,0);
+ $('levels').innerHTML=[3,2,1,0].map(l=>`<div><b>${LV[l][0]} · ${l}</b><span>${lv[l]} ${lv[l]===1?'answer':'answers'}</span><i><u style="width:${T?lv[l]/T*100:0}%"></u></i><p>${LV[l][1]}</p></div>`).join('');
+ $('acts').innerHTML=acts(fg/fm,cg/cm,cm).map(([a,b])=>`<li><b>${esc(a)}</b>${esc(b)}</li>`).join('');
+ subjects();rubric();info();dispatchEvent(new Event("score"));
+}
+/* scores by domain: 0 is Core engineering, the other number is Design. While a simulation runs, its answers count for the open test. */
+const of=(d=0)=>{const i=Math.max(0,TESTS.findIndex(t=>t.dom===d));return{b:TESTS[i].bank,s:i===cur0?S:ALL[i]}};
+const strongest=(b,s)=>{const r=b.skills.map((x,k)=>({s:x,r:sum(q=>q.k===k,b.questions,s)})).filter(x=>x.r.m>=4).sort((a,c)=>c.r.p-a.r.p)[0];return r?r.s:null};
+window.Score={dom:()=>TESTS[cur0].dom,skill:(k,d)=>{const{b,s}=of(d);return sum(q=>q.k===k,b.questions,s).p},topic:(t,d)=>{const{b,s}=of(d);return sum(q=>q.t===t,b.questions,s).p},done:d=>{const{b,s}=of(d);return b.questions.filter((_,i)=>s.a[i]&&s.a[i].c!=null).length},best:d=>{const{b,s}=of(d);return strongest(b,s)}};
+/* the two tests on this page */
+function subjects(){const h=TESTS.map((t,i)=>`<button data-j="${i}" aria-pressed="${i===cur0}">${t.n}<small>${Score.done(t.dom)} of 25</small></button>`).join('');if($('subj').innerHTML!==h)$('subj').innerHTML=h}
+function open(i,focus){if(i===cur0)return;if(sim)$('sim').click();ALL[cur0]=S;save();use(i);S=ALL[i];pick=pulse=null;try{localStorage.setItem(SUBJ,i)}catch(e){}head();mesh();quiz();panels();kick();if(focus)$('subj').children[i].focus({preventScroll:true})}
+$('subj').onclick=e=>{const b=e.target.closest('[data-j]');if(b)open(+b.dataset.j,true)};
+function head(){$('sname').textContent=TESTS[cur0].n;$('sabout').textContent=TESTS[cur0].about;$('quiz').setAttribute('aria-label',TESTS[cur0].n+' question');$('rubwrap').hidden=!B.rubric;
+ $('bank').innerHTML=ST.map((s,k)=>`<section><h3>${k+1}. ${s}</h3><ol start="${k*5+1}">${Q.slice(k*5,k*5+5).map(q=>`<li><b>${esc(q.f)}</b><br>${esc(q.c)}</li>`).join('')}</ol></section>`).join('')}
+function rubric(){if(!B.rubric)return;
+ $('rubt').innerHTML=`<thead><tr><th scope="col">Skill</th>${LV.map((l,i)=>`<th scope="col">${l[0]} · ${i}</th>`).join('')}</tr></thead><tbody>${B.rubric.map(([k,...c])=>{let n=0,g=0;Q.forEach((q,i)=>{const a=S.a[i];if(q.k===k&&a&&a.c!=null){n++;g+=3-a.c}});const at=n?Math.round(g/n):-1;return`<tr><th scope="row">${SK[k].n}<small>${n?`${n} of 5 answered, average ${(g/n).toFixed(1)}`:'5 questions, not tested'}</small></th>${c.map((x,i)=>`<td${i===at?' class="at"':''}>${x}${i===at?'<b>Your level</b>':''}</td>`).join('')}</tr>`}).join('')}</tbody>`}
+function acts(f,c,n){
+ if(!n)return[['Waiting for the first full answer','Suggestions appear here once one question is complete.']];
+ const o=[],tp=TP.map((t,i)=>{let fw=0,cl=0,k=0,cs=0;Q.forEach((q,j)=>{const a=S.a[j];if(q.t===i&&a&&a.c!=null){k++;if(a.f!==0)fw++;else if(a.c>=2)cl++;cs+=3-a.c}});return{t,fw,cl,k,cs}});
+ const cl=tp.filter(x=>x.cl).sort((a,b)=>b.cl-a.cl)[0],fw=tp.filter(x=>x.fw).sort((a,b)=>b.fw-a.fw)[0],st=tp.filter(x=>x.k>1&&!x.fw&&x.cs>=x.k*2.5)[0];
+ if(cl)o.push(['Add a pod problem on '+cl.t.toLowerCase(),'The fact is known, but the reasoning needs practice with other people.']);
+ if(fw)o.push(['Give a short recap of '+fw.t.toLowerCase(),'A basic fact was missed, so teach it before the next problem.']);
+ if(st)o.push(['Spend less class time on '+st.t.toLowerCase(),'Facts and judgement are both strong here.']);
+ if(n>=9&&f-c>.2)o.push(['Shift this student from recall to argument','Facts are well ahead of judgement.']);
+ const best=SK.map((s,k)=>({s,r:sum(q=>q.k===k)})).filter(x=>x.r.m>=4).sort((a,b)=>b.r.p-a.r.p)[0];
+ if(best&&best.r.p>=.6)o.push(['Pod role to try: '+best.s.role,'Their strongest skill so far is '+best.s.n.toLowerCase()+'.']);
+ if(!o.length)o.push(['No recommendation yet','More answers are needed.']);
+ return o.slice(0,4);
+}
+
+/* graph */
+const N=[],E=[],R=[230,160,115,130],Y=[180,55,-65,-180];let o1,o2,o3;
+function mesh(){N.length=E.length=0;TP.forEach((n,i)=>N.push({n,l:0,i,k:TP.length}));SK.forEach((s,i)=>N.push({n:s.n,l:1,i,k:SK.length}));JB.forEach((n,i)=>N.push({n,l:2,i,k:JB.length}));AI.forEach((a,i)=>N.push({n:a.n,l:3,i,k:AI.length}));
+ o1=TP.length;o2=o1+SK.length;o3=o2+JB.length;const seen=new Set();
+ Q.forEach(q=>{const k=q.t+'-'+q.k;if(!seen.has(k)){seen.add(k);E.push([q.t,o1+q.k])}});
+ SK.forEach((s,i)=>s.jobs.forEach(j=>E.push([o1+i,o2+j])));AI.forEach((a,i)=>a.s.forEach(s=>E.push([o3+i,o1+s])));
+ N.forEach(n=>{const a=n.i/n.k*6.2832+n.l*.5;n.p=[Math.cos(a)*R[n.l],Y[n.l],Math.sin(a)*R[n.l]]})}
+const val=i=>{const n=N[i];return n.l===0?sum(q=>q.t===n.i).p:n.l===1?sum(q=>q.k===n.i).p:n.l===2?jobP(n.i).p:null};
+const tone=(i,p)=>N[i].l===3?'#fff':p==null?'#7a7a7a':p<.5?'#ff8a92':p<.75?'#ffd98a':'#9dbcff';
+const cur=()=>{const q=Q[S.n];return[q.t,o1+q.k,...SK[q.k].jobs.map(j=>o2+j)]};
+function info(){const el=$('info');if(pick!=null){const p=val(pick);el.textContent=N[pick].l===3?`${N[pick].n}: AI can help with ${AI[N[pick].i].s.map(s=>SK[s].n.toLowerCase()).join(' and ')}.`:`${N[pick].n}: ${pct(p).toLowerCase()}.`;return}const q=Q[S.n];el.textContent=`Now testing ${TP[q.t].toLowerCase()} through ${SK[q.k].n.toLowerCase()}. Select a point for its score.`}
+const cv=$('cv');let yaw=.5,pit=.3,raf=0,last=0,drag=null,pt=[],vis=true;
+const kick=()=>{if(!raf)raf=requestAnimationFrame(draw)};
+function draw(t){
+ raf=0;const W=cv.clientWidth,H=cv.clientHeight,r=Math.min(2,devicePixelRatio||1);if(!W)return;
+ if(cv.width!==Math.round(W*r)||cv.height!==Math.round(H*r)){cv.width=Math.round(W*r);cv.height=Math.round(H*r)}
+ const g=cv.getContext('2d');g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,W,H);
+ if(!still.matches&&!drag)yaw+=Math.min(50,t-(last||t))*.00013;last=t;
+ const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pit),sp=Math.sin(pit),z=Math.min(W/560,H/610),pr=(x,y,w)=>{const a=x*cy-w*sy,b=x*sy+w*cy,u=y*cp+b*sp,v=b*cp-y*sp,k=950/(950-v);return[W/2+a*k*z,H*.44+u*k*z,k,v]};
+ Y.forEach((h,i)=>{g.beginPath();for(let a=0;a<=48;a++){const q=pr(Math.cos(a/48*6.2832)*R[i],h,Math.sin(a/48*6.2832)*R[i]);a?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])}g.fillStyle='rgba(255,255,255,.05)';g.fill();g.strokeStyle='rgba(255,255,255,.3)';g.lineWidth=1;g.stroke()});
+ {const A=205,c=[[-A,-A],[A,-A],[A,A],[-A,A]],top=-232,bot=214,ln=(p,q)=>{g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1]);g.stroke()},hue=['#ff8a92','#ffd98a','#7fe3cf','#9dbcff'];g.lineWidth=1;
+ c.forEach(([x,w],i)=>{const[u,v]=c[(i+1)%4];for(let k=1;k<15;k++){const f=k/15,X=x+(u-x)*f,Z=w+(v-w)*f;g.globalAlpha=.1+.12*Math.abs(Math.sin(k*2.3+i));g.strokeStyle=hue[(k+i)%4];ln(pr(X,top,Z),pr(X,bot,Z))}
+ g.globalAlpha=.5;g.strokeStyle='#fff';ln(pr(x,top,w),pr(u,top,v));ln(pr(x,bot,w),pr(u,bot,v));ln(pr(x,top,w),pr(x,bot,w))});g.globalAlpha=1}
+ const q=pt=N.map(n=>pr(...n.p)),V=N.map((_,i)=>val(i)),hot=new Set(pick!=null?[pick,...E.filter(e=>e.includes(pick)).map(e=>e[0]===pick?e[1]:e[0])]:S.end?[]:cur());
+ E.forEach(([a,b])=>{const h=hot.has(a)&&hot.has(b),ai=N[a].l===3;g.globalAlpha=h?1:ai?.25:V[a]!=null?.6:.22;g.strokeStyle=ai?'#fff':tone(a,V[a]);g.lineWidth=h?2.5:1.2;g.setLineDash(ai?[4,5]:[]);g.beginPath();g.moveTo(q[a][0],q[a][1]);g.lineTo(q[b][0],q[b][1]);g.stroke()});
+ g.setLineDash([]);g.globalAlpha=1;
+ let run=false;
+ if(pulse&&!still.matches){const d=(t-pulse.t)/900,x=Q[pulse.q];if(d<2){run=true;const seg=d<1?[[x.t,o1+x.k]]:SK[x.k].jobs.map(j=>[o1+x.k,o2+j]);g.fillStyle='#fff';seg.forEach(([a,b])=>{for(let m=0;m<4;m++){const f=Math.max(0,d%1-m*.07);g.globalAlpha=1-m*.22;g.beginPath();g.arc(q[a][0]+(q[b][0]-q[a][0])*f,q[a][1]+(q[b][1]-q[a][1])*f,6-m,0,6.2832);g.fill()}});g.globalAlpha=1}else pulse=null}
+ N.map((_,i)=>i).sort((a,b)=>q[a][3]-q[b][3]).forEach(i=>{const p=V[i],s=(7+(p||0)*8)*q[i][2]*Math.max(.75,Math.min(1.1,z));g.fillStyle=tone(i,p);g.beginPath();g.arc(q[i][0],q[i][1],s,0,6.2832);g.fill();if(hot.has(i)){g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.arc(q[i][0],q[i][1],s+4,0,6.2832);g.stroke()}});
+ g.textAlign='center';g.textBaseline='middle';g.font="600 14px 'Inter Tight',Arial";const box=[...hot].map(i=>[q[i][0]-14,q[i][1]-14,q[i][0]+14,q[i][1]+14]);
+ [...hot].forEach(i=>{const s=N[i].n+(V[i]!=null?' '+Math.round(V[i]*100)+'%':''),w=g.measureText(s).width+12,[x,y]=q[i];for(const[dx,dy]of[[w/2+22,0],[-w/2-22,0],[0,-30],[0,30],[w/2,-32],[-w/2,-32],[w/2,32],[-w/2,32],[0,-56],[0,56]]){const X=x+dx,b=[X-w/2,y+dy-12,X+w/2,y+dy+12];if(b[0]<0||b[2]>W||b[1]<0||b[3]>H||box.some(c=>b[0]<c[2]&&b[2]>c[0]&&b[1]<c[3]&&b[3]>c[1]))continue;box.push(b);g.fillStyle='rgba(0,0,0,.8)';g.fillRect(b[0],b[1],w,24);g.fillStyle='#fff';g.fillText(s,X,y+dy+1);break}});
+ if(vis&&(run||!still.matches))kick();
+}
+cv.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,a:yaw,b:pit,far:false};try{cv.setPointerCapture(e.pointerId)}catch(_){}};
+cv.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>5)drag.far=true;if(drag.far){yaw=drag.a-dx*.008;pit=Math.max(-.1,Math.min(1.1,drag.b+dy*.006));kick()}};
+cv.onpointerup=e=>{const d=drag;drag=null;last=0;if(d&&!d.far){const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let m=null,k=26;pt.forEach((p,i)=>{const h=Math.hypot(p[0]-x,p[1]-y);if(h<k){k=h;m=i}});pick=m;info()}kick()};
+cv.onpointercancel=()=>{drag=null};
+new ResizeObserver(kick).observe(cv);
+new IntersectionObserver(e=>{vis=e[0].isIntersecting;last=0;if(vis)kick()}).observe(cv);
+still.addEventListener('change',kick);
+
+/* simulated student */
+const odds={facts:()=>[.95,[.12,.28,.38,.22]],strong:()=>[.96,[.72,.22,.05,.01]],new:k=>[.62-k*.05,[.1,.22,.38,.3]],grow:k=>[.6+k*.09,[.12+k*.15,.3,.33-k*.07,.25-k*.055]]};
+let real=null;
+function stop(){clearTimeout(sim);sim=0;$('sim').textContent='Run simulation';$('who').disabled=false}
+$('sim').onclick=()=>{
+ if(sim){stop();S=ALL[cur0]=real||blank();real=null;step();return}
+ real=S;S=blank();S.seed=11;pick=null;$('sim').textContent='Stop and return to my test';$('who').disabled=true;
+ const who=$('who').value;
+ const tick=()=>{const i=S.n,a=S.a[i]||{},[pf,pc]=odds[who](Math.floor(i/5));
+  if(S.end){if(i===24){sim=-1;return}S.n++;S.end=false}
+  else if(a.f==null)put('f',Math.random()<pf?0:1+Math.floor(Math.random()*3));
+  else if(a.c==null){let x=Math.random(),c=0;while(c<3&&(x-=pc[c])>0)c++;put('c',c)}
+  else go();
+  quiz();panels();kick();sim=setTimeout(tick,S.end?1500:a.c!=null?500:900)};
+ sim=1;quiz();panels();kick();sim=setTimeout(tick,600);
+};
+let sure=0;
+$('wipe').onclick=()=>{if(!sure){$('wipe').textContent='Select again to clear everything';$('wipe').classList.add('arm');sure=setTimeout(()=>{sure=0;$('wipe').classList.remove('arm');$('wipe').textContent='Reset this session'},4000);return}clearTimeout(sure);sure=0;$('wipe').classList.remove('arm');$('wipe').textContent='Reset this session';if(sim)stop();real=null;TESTS.forEach((z,i)=>{ALL[i]=blank();try{localStorage.removeItem(z.key)}catch(e){}});S=ALL[cur0];pick=null;dispatchEvent(new Event("wipe"));step();save();scrollTo(0,0)};
+/* saved answers: one record for each test, and the test that was open last */
+const start=d=>{TESTS.forEach((x,i)=>{try{const v=JSON.parse(localStorage.getItem(x.key));if(ok(v))ALL[i]=v}catch(e){}});let i=0;try{i=+localStorage.getItem(SUBJ)||0}catch(e){}
+ if(d&&Array.isArray(d.all)){d.all.forEach((v,k)=>{if(ok(v)&&TESTS[k])ALL[k]=v});i=d.i}else if(ok(d))ALL[0]=d;
+ use(TESTS[i]?i:0);S=ALL[cur0];head();mesh();quiz();panels();kick()};
+window.claude?.hot?.snapshot?.(()=>({i:cur0,all:ALL.map((x,i)=>i===cur0?(real||S):x)}));
+if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
+if(document.fonts)document.fonts.ready.then(kick);
+}
+</script>
+<script src="platform.js"></script>
+<script src="guide.js"></script>
+<script src="interact.js"></script>
+</body>
+</html>
